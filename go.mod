@@ -1,6 +1,6 @@
 module github.com/pj-hoakari/tolo-kernel-proto
 
-go 1.27.4
+go 1.27.5
 
 tool google.golang.org/protobuf/cmd/protoc-gen-go
 
