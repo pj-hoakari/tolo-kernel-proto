@@ -405,14 +405,15 @@ func (x *Boundary) GetActive() bool {
 }
 
 type Route struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	RouteId       string                 `protobuf:"bytes,1,opt,name=route_id,json=routeId,proto3" json:"route_id,omitempty"`
-	FromPointId   string                 `protobuf:"bytes,2,opt,name=from_point_id,json=fromPointId,proto3" json:"from_point_id,omitempty"`
-	ToPointId     string                 `protobuf:"bytes,3,opt,name=to_point_id,json=toPointId,proto3" json:"to_point_id,omitempty"`
-	Direction     DirectionAttribute     `protobuf:"varint,4,opt,name=direction,proto3,enum=tolo.kernel.v1.DirectionAttribute" json:"direction,omitempty"`
-	CapacityHint  *float64               `protobuf:"fixed64,5,opt,name=capacity_hint,json=capacityHint,proto3,oneof" json:"capacity_hint,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	RouteId             string                 `protobuf:"bytes,1,opt,name=route_id,json=routeId,proto3" json:"route_id,omitempty"`
+	FromPointId         string                 `protobuf:"bytes,2,opt,name=from_point_id,json=fromPointId,proto3" json:"from_point_id,omitempty"`
+	ToPointId           string                 `protobuf:"bytes,3,opt,name=to_point_id,json=toPointId,proto3" json:"to_point_id,omitempty"`
+	Direction           DirectionAttribute     `protobuf:"varint,4,opt,name=direction,proto3,enum=tolo.kernel.v1.DirectionAttribute" json:"direction,omitempty"`
+	CapacityHint        *float64               `protobuf:"fixed64,5,opt,name=capacity_hint,json=capacityHint,proto3,oneof" json:"capacity_hint,omitempty"`
+	DirectionChangeable bool                   `protobuf:"varint,6,opt,name=direction_changeable,json=directionChangeable,proto3" json:"direction_changeable,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *Route) Reset() {
@@ -478,6 +479,13 @@ func (x *Route) GetCapacityHint() float64 {
 		return *x.CapacityHint
 	}
 	return 0
+}
+
+func (x *Route) GetDirectionChangeable() bool {
+	if x != nil {
+		return x.DirectionChangeable
+	}
+	return false
 }
 
 type ObservationSnapshot struct {
@@ -1183,13 +1191,14 @@ const file_tolo_kernel_v1_kernel_proto_rawDesc = "" +
 	"\bboundary\x18\x06 \x01(\v2\x18.tolo.kernel.v1.BoundaryR\bboundaryJ\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06R\vis_boundaryR\x0fboundary_activeR\x12boundary_direction\"c\n" +
 	"\bBoundary\x12?\n" +
 	"\tdirection\x18\x01 \x01(\x0e2!.tolo.kernel.v1.BoundaryDirectionR\tdirection\x12\x16\n" +
-	"\x06active\x18\x02 \x01(\bR\x06active\"\xe4\x01\n" +
+	"\x06active\x18\x02 \x01(\bR\x06active\"\x97\x02\n" +
 	"\x05Route\x12\x19\n" +
 	"\broute_id\x18\x01 \x01(\tR\arouteId\x12\"\n" +
 	"\rfrom_point_id\x18\x02 \x01(\tR\vfromPointId\x12\x1e\n" +
 	"\vto_point_id\x18\x03 \x01(\tR\ttoPointId\x12@\n" +
 	"\tdirection\x18\x04 \x01(\x0e2\".tolo.kernel.v1.DirectionAttributeR\tdirection\x12(\n" +
-	"\rcapacity_hint\x18\x05 \x01(\x01H\x00R\fcapacityHint\x88\x01\x01B\x10\n" +
+	"\rcapacity_hint\x18\x05 \x01(\x01H\x00R\fcapacityHint\x88\x01\x01\x121\n" +
+	"\x14direction_changeable\x18\x06 \x01(\bR\x13directionChangeableB\x10\n" +
 	"\x0e_capacity_hint\"\xc9\x02\n" +
 	"\x13ObservationSnapshot\x12\x1f\n" +
 	"\vsnapshot_id\x18\x01 \x01(\tR\n" +

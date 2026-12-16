@@ -47,6 +47,7 @@ message Route {
   string to_point_id = 3;
   DirectionAttribute direction = 4;
   optional double capacity_hint = 5;
+  bool direction_changeable = 6;
 }
 
 enum DirectionAttribute {
