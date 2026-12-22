@@ -3,7 +3,7 @@
 共有カーネル`tolo/kernel/v1/kernel.proto`の原本と、その配布物を置くリポジトリ  
 hoakari-rootにある定義は参照用の写しとして扱う
 
-1回のリリース（`vX.Y.Z`）で、次の2つを同じ版で公開する
+1回のリリース（`vX.Y.Z`）で、次の2つを同じバージョンで公開する
 
 | 配布物 | 場所 | 消費側 |
 | -- | -- | -- |
@@ -29,7 +29,7 @@ go tool tolo-kernel-proto --write-proto proto
 # proto/tolo/kernel/v1/kernel.proto が作成される
 ```
 
-書き出すファイルの版はgo.modで決まるので、`.gitignore`に入れてよい  
+書き出すファイルのバージョンは`go.mod`で決まるので、`.gitignore`に入れてよい  
 `buf.gen.go.yaml`ではkernelを生成対象から外し、`go_package`の上書きを無効にする
 
 ```yaml
@@ -54,9 +54,9 @@ inputs:
 
 ## Goを使わない消費側
 
-同じ版の`.proto`をORASで取得し、各自で生成する  
+同じバージョンの`.proto`をORASで取得し、各自で生成する  
 各サービスが公開する`.proto`の成果物には`kernel.proto`を含めない。サービスの`.proto`がkernelをimportする場合は、この成果物も同じディレクトリに取得する  
-版は、取得するサービスの`go.mod`が参照する`github.com/pj-hoakari/tolo-kernel-proto`の版のうち、最も新しいものにする
+バージョンは、取得するサービスの`go.mod`が参照する`github.com/pj-hoakari/tolo-kernel-proto`のうち、最も新しいものにする
 
 ```sh
 oras pull ghcr.io/pj-hoakari/tolo-kernel-proto:0.1.0 -o proto
@@ -87,8 +87,8 @@ CIの`proto-breaking`ジョブは必須のチェックではないため、失�
 task release VERSION=v0.1.0
 ```
 
-リリースが公開されると、`publish-proto.yml`が同じ版のORASの成果物を公開する  
-Goモジュールの版には、リリースのタグがそのまま使われる
+リリースが公開されると、`publish-proto.yml`が同じバージョンのORASの成果物を公開する  
+Goモジュールのバージョンには、リリースのタグがそのまま使われる
 
-破壊的変更を含む版をリリースしたら、`kernel.proto`をimportする全サービスの`go.mod`を同じ時期にその版へ上げる  
-Goを使わない消費側は、サービスの版のうち最も新しいものに合わせて`kernel.proto`を取得するので、上げていないサービスの`.proto`と食い違う
+破壊的変更を含むバージョンをリリースしたら、`kernel.proto`をimportする全サービスの`go.mod`を同じ時期にそのバージョンへ上げる  
+Goを使わない消費側は、サービスが参照するバージョンのうち最も新しいものに合わせて`kernel.proto`を取得するので、上げていないサービスの`.proto`と食い違う
